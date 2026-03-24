@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Landing Page | Teng - Teng Karomah</title>
+        <!-- Tailwind CSS compiled by Vite - Built and included in public/build/assets/ -->
+        <link rel="stylesheet" href="/build/assets/app.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+    <body class="overflow-x-hidden bg-white font-sans text-slate-900">
+        <!-- Header -->
+        <header
+            class="sticky top-0 z-50 border-b border-white/10 bg-brand-dark/95 backdrop-blur"
+        >
+            <div
+                class="mx-auto flex min-h-[60px] max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-8"
+            >
+                <a
+                    href="/"
+                    class="min-w-0 max-w-[220px] pr-3 text-base font-semibold tracking-[0.04em] text-white transition-colors duration-300 hover:text-brand-gold sm:text-lg lg:text-xl"
+                >
+                    Teng - Teng Karomah
+                </a>
+
+                <nav class="hidden items-center gap-8 lg:flex">
+                    <a href="/" class="text-sm font-medium text-brand-gold"
+                        >Beranda</a
+                    >
+                    <a
+                        href="/katalog"
+                        class="text-sm font-medium text-white/85 transition-colors duration-300 hover:text-brand-gold"
+                        >Katalog</a
+                    >
+                    <a
+                        href="#tentang"
+                        class="text-sm font-medium text-white/85 transition-colors duration-300 hover:text-brand-gold"
+                        >Tentang Kami</a
+                    >
+                </nav>
+
+                <div class="hidden items-center gap-4 lg:flex">
+                    <label
+                        class="flex h-10 min-w-[220px] items-center gap-3 rounded-full border border-white/15 bg-white px-4 text-sm text-slate-500 shadow-sm transition-all duration-300 focus-within:border-brand-gold focus-within:ring-2 focus-within:ring-brand-gold/30"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            class="h-4 w-4 text-brand-dark"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            stroke-width="2"
+                        >
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.3-4.3"></path>
+                        </svg>
+                        <input
+                            type="text"
+                            placeholder="All Categories"
+                            class="w-full bg-transparent text-brand-dark outline-none placeholder:text-slate-500"
+                        />
+                    </label>
+
+                    <button
+                        type="button"
+                        class="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white text-brand-dark shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-gold"
+                        aria-label="Keranjang"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            class="h-5 w-5"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            stroke-width="2"
+                        >
+                            <circle cx="8" cy="21" r="1"></circle>
+                            <circle cx="19" cy="21" r="1"></circle>
+                            <path
+                                d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.72a2 2 0 0 0 2-1.58L23 6H6"
+                            ></path>
+                        </svg>
+                        <span
+                            data-cart-badge
+                            class="hidden absolute -right-1.5 -top-1.5 min-w-[1.15rem] rounded-full bg-brand-gold px-1.5 py-0.5 text-[10px] font-bold leading-none text-brand-dark"
+                        ></span>
+                    </button>
+                </div>
+
+                <button
+                    type="button"
+                    data-mobile-toggle
+                    class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white text-brand-dark shadow-sm transition-all duration-300 hover:bg-brand-gold lg:hidden"
+                    aria-label="Buka menu"
+                    aria-expanded="false"
+                >
+                    <svg
+                        data-menu-open
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="h-5 w-5"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+                        <path d="M4 12h16"></path>
+                        <path d="M4 6h16"></path>
+                        <path d="M4 18h16"></path>
+                    </svg>
+                    <svg
+                        data-menu-close
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="hidden h-5 w-5"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+                        <path d="M18 6 6 18"></path>
+                        <path d="m6 6 12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div
+                data-mobile-panel
+                class="pointer-events-none fixed left-4 right-4 top-[76px] z-50 mx-auto hidden max-w-sm overflow-hidden rounded-[24px] border border-white/10 bg-brand-dark opacity-0 shadow-2xl transition-all duration-300 lg:hidden"
+            >
+                <div
+                    class="flex max-h-[calc(100vh-92px)] flex-col gap-5 overflow-y-auto px-4 py-5 sm:px-6"
+                >
+                    <label
+                        class="flex h-11 items-center gap-3 rounded-full bg-white px-4 text-slate-500 shadow-sm"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            class="h-4 w-4 text-brand-dark"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            stroke-width="2"
+                        >
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.3-4.3"></path>
+                        </svg>
+                        <input
+                            type="text"
+                            placeholder="All Categories"
+                            class="w-full bg-transparent text-base text-brand-dark outline-none placeholder:text-slate-500"
+                        />
+                    </label>
+
+                    <nav class="flex flex-col gap-3">
+                        <a
+                            href="/"
+                            class="rounded-2xl border border-brand-gold px-4 py-3.5 text-sm font-medium text-brand-gold"
+                            >Beranda</a
+                        >
+                        <a
+                            href="/katalog"
+                            class="rounded-2xl border border-white/10 px-4 py-3.5 text-sm font-medium text-white transition-all duration-300 hover:border-brand-gold hover:text-brand-gold"
+                            >Katalog</a
+                        >
+                        <a
+                            href="#tentang"
+                            class="rounded-2xl border border-white/10 px-4 py-3.5 text-sm font-medium text-white transition-all duration-300 hover:border-brand-gold hover:text-brand-gold"
+                            >Tentang Kami</a
+                        >
+                    </nav>
+
+                    <button
+                        type="button"
+                        class="inline-flex h-11 items-center justify-center gap-3 rounded-full bg-brand-gold px-5 text-sm font-semibold text-brand-dark transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+                    >
+                        Keranjang
+                        <span
+                            data-cart-badge
+                            class="hidden rounded-full bg-brand-dark px-2 py-0.5 text-[10px] font-bold text-white"
+                        ></span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Hero -->
+            <section class="relative isolate overflow-hidden">
+                <div class="absolute inset-0">
+                    <img
+                        src="{{ asset('img/hero-product.png') }}"
+                        alt="Produk Teng-Teng Karomah"
+                        class="h-full w-full object-cover object-center"
+                    />
+                    <div class="absolute inset-0 bg-brand-dark/75"></div>
+                    <div
+                        class="absolute inset-0 bg-[linear-gradient(180deg,rgba(26,36,33,0.96)_0%,rgba(26,36,33,0.88)_48%,rgba(26,36,33,0.72)_100%)] lg:bg-[linear-gradient(90deg,rgba(26,36,33,0.96)_0%,rgba(26,36,33,0.86)_42%,rgba(26,36,33,0.6)_100%)]"
+                    ></div>
+                </div>
+
+                <div
+                    class="relative mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 sm:py-16 md:py-20 lg:grid-cols-[minmax(0,1.2fr)_minmax(280px,0.8fr)] lg:items-center lg:px-8 lg:py-28"
+                >
+                    <div class="max-w-3xl">
+                        <div
+                            class="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-2 text-xs font-medium text-white/90 backdrop-blur sm:px-4 sm:text-sm"
+                        >
+                            Camilan lokal khas Majalengka
+                        </div>
+                        <h1
+                            class="max-w-3xl text-3xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl"
+                        >
+                            Camilan Tradisional Teng - Teng Karomah
+                        </h1>
+                        <p
+                            class="mt-4 max-w-2xl text-sm leading-7 text-white/80 sm:mt-5 sm:text-lg sm:leading-8"
+                        >
+                            Renyah, legit, dan dibuat dari bahan pilihan tanpa
+                            pengawet. Cocok untuk teman santai, oleh-oleh, dan
+                            stok camilan keluarga.
+                        </p>
+                    </div>
+
+                    <div class="flex items-center justify-start lg:justify-end">
+                        <div
+                            class="w-full max-w-md rounded-[28px] border border-white/10 bg-white/10 p-5 shadow-card backdrop-blur-sm transition-transform duration-500 hover:-translate-y-1 sm:rounded-[32px] sm:p-6"
+                        >
+                            <p
+                                class="text-xs font-medium uppercase tracking-[0.24em] text-brand-gold sm:text-sm sm:tracking-[0.28em]"
+                            >
+                                Favorit
+                            </p>
+                            <p
+                                class="mt-3 text-xl font-semibold text-white sm:mt-4 sm:text-2xl"
+                            >
+                                Lihat seluruh katalog produk Karomah.
+                            </p>
+                            <p
+                                class="mt-3 text-sm leading-6 text-white/75 sm:leading-7"
+                            >
+                                Jelajahi produk unggulan dan temukan varian yang
+                                paling cocok untuk kebutuhan rumah, hampers,
+                                atau oleh-oleh.
+                            </p>
+                            <a
+                                href="/katalog"
+                                class="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-brand-gold px-6 py-3.5 text-sm font-semibold text-brand-dark shadow-lg shadow-brand-gold/20 transition-all duration-300 hover:-translate-y-1 hover:bg-[#ffc535] hover:shadow-xl sm:mt-8 sm:py-4"
+                            >
+                                Katalog
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Value Bar -->
+            <section class="bg-brand-dark">
+                <div
+                    class="mx-auto grid max-w-7xl gap-px px-4 sm:grid-cols-3 sm:px-6 lg:px-8"
+                >
+                    <div
+                        class="flex items-center justify-center gap-3 px-5 py-4 text-center text-sm font-medium text-white transition-colors duration-300 hover:bg-white/5 sm:px-6 sm:py-5 sm:text-base"
+                    >
+                        Produk Lokal
+                    </div>
+                    <div
+                        class="flex items-center justify-center gap-3 px-5 py-4 text-center text-sm font-medium text-white transition-colors duration-300 hover:bg-white/5 sm:px-6 sm:py-5 sm:text-base"
+                    >
+                        Tanpa Pengawet
+                    </div>
+                    <div
+                        class="flex items-center justify-center gap-3 px-5 py-4 text-center text-sm font-medium text-white transition-colors duration-300 hover:bg-white/5 sm:px-6 sm:py-5 sm:text-base"
+                    >
+                        Hemat Ongkir
+                    </div>
+                </div>
+            </section>
+
+            <!-- Produk Unggulan -->
+            <section class="bg-white py-16 sm:py-20">
+                <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div class="mx-auto max-w-3xl text-center">
+                        <p
+                            class="text-sm font-semibold uppercase tracking-[0.32em] text-brand-gold"
+                        >
+                            Produk Unggulan
+                        </p>
+                        <h2
+                            class="mt-4 text-3xl font-bold text-brand-dark sm:text-4xl"
+                        >
+                            Pilihan terbaik untuk dinikmati setiap hari
+                        </h2>
+                        <p
+                            class="mt-4 text-sm leading-7 text-slate-600 sm:text-base"
+                        >
+                            Klik salah satu produk untuk melihat detail lengkap,
+                            galeri, dan menambahkannya ke keranjang.
+                        </p>
+                    </div>
+
+                    <!-- Blade loop produk unggulan -->
+                    <div
+                        class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+                    >
+                        @foreach (($produkUnggulan ?? []) as $p)
+                        <a
+                            href="/produk/{{ $p->slug }}"
+                            class="group block overflow-hidden rounded-[24px] border border-black/5 bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-card sm:rounded-[28px]"
+                        >
+                            <div class="overflow-hidden p-4">
+                                <div
+                                    class="overflow-hidden rounded-[20px] bg-brand-cream sm:rounded-[24px]"
+                                >
+                                    <img
+                                        src="{{ asset('img/' . ($p->image ?? 'hero-product.png')) }}"
+                                        alt="{{ $p->name }}"
+                                        class="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-64"
+                                    />
+                                </div>
+                            </div>
+                            <div class="space-y-4 px-5 pb-5">
+                                <div class="min-w-0 space-y-2">
+                                    <h3
+                                        class="text-lg font-semibold text-brand-dark"
+                                    >
+                                        {{ $p->name }}
+                                    </h3>
+                                    <p class="text-sm leading-7 text-slate-600">
+                                        {{ $p->description ?? 'Camilan
+                                        tradisional khas Karomah dengan rasa
+                                        autentik.' }}
+                                    </p>
+                                </div>
+                                <div
+                                    class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
+                                >
+                                    <div>
+                                        <p
+                                            class="text-xs font-medium uppercase tracking-[0.24em] text-slate-500"
+                                        >
+                                            Harga
+                                        </p>
+                                        <p
+                                            class="mt-1 text-xl font-bold text-brand-gold"
+                                        >
+                                            Rp {{ number_format($p->price, 0,
+                                            ',', '.') }}
+                                        </p>
+                                    </div>
+                                    <span
+                                        class="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-brand-gold px-5 py-3 text-sm font-semibold text-brand-dark transition-all duration-300 sm:w-auto"
+                                    >
+                                        Lihat Detail
+                                    </span>
+                                </div>
+                            </div>
+                        </a>
+                        @endforeach
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer id="tentang" class="bg-brand-dark py-10 text-white">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="grid gap-6 text-center md:grid-cols-3 md:text-left">
+                    <div
+                        class="space-y-3 pb-6 md:pb-0 md:pr-8 md:[border-right:1px_solid_rgba(255,255,255,0.24)]"
+                    >
+                        <p class="text-lg font-semibold">Teng-teng Karomah</p>
+                        <p class="text-sm leading-7 text-white/70">
+                            Camilan tradisional dengan rasa yang konsisten dan
+                            kualitas bahan yang terjaga.
+                        </p>
+                    </div>
+                    <div
+                        class="space-y-3 pb-6 md:px-8 md:pb-0 md:[border-right:1px_solid_rgba(255,255,255,0.24)]"
+                    >
+                        <p class="text-lg font-semibold">Malausma</p>
+                        <p class="text-sm leading-7 text-white/70">
+                            Majalengka, Jawa Barat
+                        </p>
+                    </div>
+                    <div class="space-y-3 md:pl-8">
+                        <p class="text-lg font-semibold">@TSR.karomah</p>
+                        <p class="text-sm leading-7 text-white/70">
+                            Siap melayani pemesanan untuk konsumsi pribadi dan
+                            oleh-oleh.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            let cart = [];
+            const cartStorageKey = "teng-teng-karomah-cart";
+
+            function hydrateCart() {
+                try {
+                    const storedCart = JSON.parse(
+                        localStorage.getItem(cartStorageKey) || "[]",
+                    );
+                    cart = Array.isArray(storedCart) ? storedCart : [];
+                } catch (error) {
+                    cart = [];
+                }
+                updateCartBadge();
+            }
+
+            function getCartTotal() {
+                return cart.reduce(
+                    (total, item) => total + Number(item.qty || 0),
+                    0,
+                );
+            }
+
+            function updateCartBadge() {
+                const total = getCartTotal();
+                document
+                    .querySelectorAll("[data-cart-badge]")
+                    .forEach((badge) => {
+                        if (total > 0) {
+                            badge.textContent = total;
+                            badge.classList.remove("hidden");
+                        } else {
+                            badge.textContent = "";
+                            badge.classList.add("hidden");
+                        }
+                    });
+            }
+
+            function setupMobileMenu() {
+                const toggleButton = document.querySelector(
+                    "[data-mobile-toggle]",
+                );
+                const menuPanel = document.querySelector("[data-mobile-panel]");
+                const openIcon = document.querySelector("[data-menu-open]");
+                const closeIcon = document.querySelector("[data-menu-close]");
+
+                if (!toggleButton || !menuPanel) return;
+
+                function setMenuState(isOpen) {
+                    toggleButton.setAttribute("aria-expanded", String(isOpen));
+                    menuPanel.classList.toggle("hidden", !isOpen);
+                    menuPanel.classList.toggle("pointer-events-none", !isOpen);
+                    menuPanel.classList.toggle("opacity-0", !isOpen);
+                    menuPanel.classList.toggle("opacity-100", isOpen);
+                    openIcon.classList.toggle("hidden", isOpen);
+                    closeIcon.classList.toggle("hidden", !isOpen);
+                }
+
+                setMenuState(false);
+
+                toggleButton.addEventListener("click", () => {
+                    const isOpen =
+                        toggleButton.getAttribute("aria-expanded") === "true";
+                    setMenuState(!isOpen);
+                });
+
+                document.addEventListener("click", (event) => {
+                    const isOpen =
+                        toggleButton.getAttribute("aria-expanded") === "true";
+                    if (!isOpen) return;
+                    if (
+                        toggleButton.contains(event.target) ||
+                        menuPanel.contains(event.target)
+                    )
+                        return;
+                    setMenuState(false);
+                });
+
+                menuPanel.querySelectorAll("a").forEach((link) => {
+                    link.addEventListener("click", () => setMenuState(false));
+                });
+            }
+
+            document.addEventListener("DOMContentLoaded", () => {
+                hydrateCart();
+                setupMobileMenu();
+            });
+        </script>
+    </body>
+</html>

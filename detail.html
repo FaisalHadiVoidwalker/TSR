@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Detail Produk | Teng - Teng Karomah</title>
+
+        <!-- Tailwind CSS compiled by Vite - Built and included in public/build/assets/ -->
+        <link rel="stylesheet" href="/build/assets/app.css" />
+
+        <!-- Font Poppins -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+
+        <!-- Lucide CDN -->
+        <script src="https://cdn.jsdelivr.net/npm/lucide@0.511.0/dist/umd/lucide.min.js"></script>
+    </head>
+    <body class="overflow-x-hidden bg-white font-sans text-slate-900">
+        <!-- Header -->
+        <header
+            class="sticky top-0 z-50 border-b border-white/10 bg-brand-dark/95 backdrop-blur"
+        >
+            <div
+                class="mx-auto flex min-h-[64px] max-w-7xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6 lg:px-8"
+            >
+                <a
+                    href="/"
+                    class="text-base font-semibold tracking-[0.04em] text-white transition-colors duration-300 hover:text-brand-gold sm:text-lg lg:text-xl"
+                >
+                    Teng - Teng Karomah
+                </a>
+
+                <button
+                    type="button"
+                    class="relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white text-brand-dark shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-gold"
+                    aria-label="Keranjang"
+                >
+                    <i data-lucide="shopping-cart" class="h-5 w-5"></i>
+                    <span
+                        id="cartBadge"
+                        class="absolute -right-1.5 -top-1.5 hidden min-w-[1.2rem] rounded-full bg-brand-gold px-1.5 py-0.5 text-[10px] font-bold leading-none text-brand-dark"
+                    >
+                    </span>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Area detail produk -->
+            <section class="bg-brand-detail py-8 sm:py-10 lg:py-14">
+                <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <!-- Tombol kembali -->
+                    <a
+                        href="/katalog"
+                        class="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm font-medium text-white transition-all duration-300 hover:bg-white/25"
+                    >
+                        <span aria-hidden="true">&larr;</span>
+                        Kembali ke Katalog
+                    </a>
+
+                    <!-- Card detail utama -->
+                    <article
+                        id="productDetail"
+                        data-product-id="{{ $produk->id }}"
+                        data-product-name="{{ $produk->nama }}"
+                        data-product-price="{{ $produk->harga }}"
+                        data-product-description="{{ $produk->deskripsi }}"
+                        class="mt-6 overflow-hidden rounded-[28px] bg-white shadow-card"
+                    >
+                        <div
+                            class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]"
+                        >
+                            <!-- Kolom kiri: gallery -->
+                            <div class="bg-brand-cream p-5 sm:p-6 lg:p-8">
+                                <div
+                                    class="overflow-hidden rounded-[22px] bg-white shadow-sm"
+                                >
+                                    <img
+                                        id="mainImage"
+                                        src="public/img/hero-product.png"
+                                        alt="Produk Teng-Teng Karomah"
+                                        class="h-[320px] w-full object-cover sm:h-[420px]"
+                                    />
+                                </div>
+
+                                <!-- Thumbnail gallery -->
+                                <div class="mt-4 grid grid-cols-2 gap-3">
+                                    <button
+                                        type="button"
+                                        data-thumbnail="public/img/hero-product.png"
+                                        class="thumbnail-button overflow-hidden rounded-2xl border-2 border-brand-dark bg-white transition-all duration-300 hover:border-brand-gold"
+                                    >
+                                        <img
+                                            src="public/img/hero-product.png"
+                                            alt="Thumbnail utama"
+                                            class="h-20 w-full object-cover sm:h-24"
+                                        />
+                                    </button>
+                                    <button
+                                        type="button"
+                                        data-thumbnail="public/img/tengteng-ori-bal.jpg"
+                                        class="thumbnail-button overflow-hidden rounded-2xl border-2 border-transparent bg-white transition-all duration-300 hover:border-brand-gold"
+                                    >
+                                        <img
+                                            src="public/img/tengteng-ori-bal.jpg"
+                                            alt="Thumbnail kedua"
+                                            class="h-20 w-full object-cover sm:h-24"
+                                        />
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Kolom kanan: info produk -->
+                            <div
+                                class="bg-brand-dark p-5 text-white sm:p-6 lg:p-8"
+                            >
+                                <div class="space-y-6">
+                                    <!-- Nama, rating, harga -->
+                                    <div class="space-y-4">
+                                        <!-- Blade-ready: {{ $produk->nama }} -->
+                                        <h1
+                                            id="productName"
+                                            data-blade-value="{{ $produk->nama }}"
+                                            data-fallback="Teng-Teng Kacang Original PCS"
+                                            class="text-3xl font-bold leading-tight sm:text-4xl"
+                                        >
+                                            Teng-Teng Kacang Original PCS
+                                        </h1>
+
+                                        <div
+                                            class="flex flex-wrap items-center gap-3"
+                                        >
+                                            <div
+                                                class="flex items-center gap-1 text-brand-gold"
+                                            >
+                                                <i
+                                                    data-lucide="star"
+                                                    class="h-4 w-4 fill-current"
+                                                ></i>
+                                                <i
+                                                    data-lucide="star"
+                                                    class="h-4 w-4 fill-current"
+                                                ></i>
+                                                <i
+                                                    data-lucide="star"
+                                                    class="h-4 w-4 fill-current"
+                                                ></i>
+                                                <i
+                                                    data-lucide="star"
+                                                    class="h-4 w-4 fill-current"
+                                                ></i>
+                                                <i
+                                                    data-lucide="star"
+                                                    class="h-4 w-4 fill-current"
+                                                ></i>
+                                            </div>
+                                            <span
+                                                class="text-sm font-medium text-white/80"
+                                                >4.8/5</span
+                                            >
+                                        </div>
+
+                                        <!-- Blade-ready: {{ $produk->harga }} -->
+                                        <p
+                                            id="productPrice"
+                                            data-price-value="{{ $produk->harga }}"
+                                            data-fallback="35000"
+                                            class="text-3xl font-bold text-brand-gold sm:text-4xl"
+                                        >
+                                            Rp 35.000
+                                        </p>
+                                    </div>
+
+                                    <!-- Status dropdown -->
+                                    <div class="space-y-2">
+                                        <label
+                                            for="status"
+                                            class="text-sm font-medium text-white/80"
+                                            >Status</label
+                                        >
+                                        <select
+                                            id="status"
+                                            class="h-12 w-full rounded-2xl border border-white bg-transparent px-4 text-sm text-white outline-none transition-all duration-300 focus:ring-2 focus:ring-white/30"
+                                        >
+                                            <option
+                                                value="pre-order"
+                                                selected
+                                                class="text-brand-dark"
+                                            >
+                                                Pre Order
+                                            </option>
+                                            <option
+                                                value="ready"
+                                                class="text-brand-dark"
+                                            >
+                                                Ready
+                                            </option>
+                                        </select>
+                                    </div>
+
+                                    <!-- Quantity selector -->
+                                    <div class="space-y-2">
+                                        <label
+                                            for="quantityInput"
+                                            class="text-sm font-medium text-white/80"
+                                            >Jumlah Pesanan</label
+                                        >
+                                        <div
+                                            class="flex items-center rounded-2xl border border-white/20 bg-white/5 p-1"
+                                        >
+                                            <button
+                                                type="button"
+                                                id="decreaseQty"
+                                                class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-lg font-semibold text-white transition-all duration-300 hover:bg-white/20"
+                                            >
+                                                -
+                                            </button>
+
+                                            <input
+                                                id="quantityInput"
+                                                type="number"
+                                                min="1"
+                                                value="1"
+                                                class="h-11 w-full bg-transparent text-center text-lg font-semibold text-white outline-none"
+                                            />
+
+                                            <button
+                                                type="button"
+                                                id="increaseQty"
+                                                class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-lg font-semibold text-white transition-all duration-300 hover:bg-white/20"
+                                            >
+                                                +
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Deskripsi -->
+                                    <div class="space-y-2">
+                                        <h2
+                                            class="text-sm font-medium uppercase tracking-[0.24em] text-white/75"
+                                        >
+                                            Deskripsi
+                                        </h2>
+                                        <!-- Blade-ready: {{ $produk->deskripsi }} -->
+                                        <p
+                                            id="productDescription"
+                                            data-blade-value="{{ $produk->deskripsi }}"
+                                            data-fallback="Camilan khas Teng-Teng Karomah dengan rasa autentik, bahan pilihan, dan kualitas yang cocok untuk camilan harian maupun oleh-oleh."
+                                            class="text-sm leading-7 text-white/80"
+                                        >
+                                            Camilan khas Teng-Teng Karomah
+                                            dengan rasa autentik, bahan pilihan,
+                                            dan kualitas yang cocok untuk
+                                            camilan harian maupun oleh-oleh.
+                                        </p>
+                                    </div>
+
+                                    <!-- Tombol tambah ke keranjang -->
+                                    <div class="space-y-3">
+                                        <button
+                                            type="button"
+                                            id="addToCartButton"
+                                            class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-gold px-6 py-3.5 text-sm font-semibold text-brand-dark transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#ffc535] hover:shadow-lg"
+                                        >
+                                            Tambah Ke Keranjang
+                                        </button>
+
+                                        <p
+                                            id="cartMessage"
+                                            class="hidden rounded-2xl bg-white/10 px-4 py-3 text-sm text-white/90"
+                                        ></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Produk terkait -->
+            <section class="bg-white py-16 sm:py-20">
+                <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div>
+                        <p
+                            class="text-sm font-semibold uppercase tracking-[0.32em] text-brand-gold"
+                        >
+                            Rekomendasi
+                        </p>
+                        <h2
+                            class="mt-4 text-3xl font-bold text-brand-dark sm:text-4xl"
+                        >
+                            Produk Terkait
+                        </h2>
+                    </div>
+
+                    <!-- Blade-ready loop reference:
+                    @foreach ($produkTerkait as $p)
+                        <a href="{{ route('produk.detail', $p->slug) }}">
+                            <img src="{{ asset('img/' . $p->image) }}" alt="{{ $p->name }}">
+                        </a>
+                    @endforeach
+                -->
+                    <div class="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
+                        <a
+                            href="/produk/teng-teng-original-pcs"
+                            data-blade-href="{{ route('produk.detail', $p->slug) }}"
+                            class="related-link group overflow-hidden rounded-[22px] bg-brand-cream shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-card"
+                        >
+                            <img
+                                src="public/img/tengteng-ori-pcs.jpg"
+                                alt="Produk terkait 1"
+                                class="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-56"
+                            />
+                        </a>
+
+                        <a
+                            href="/produk/teng-teng-original-bal"
+                            data-blade-href="{{ route('produk.detail', $p->slug) }}"
+                            class="related-link group overflow-hidden rounded-[22px] bg-brand-cream shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-card"
+                        >
+                            <img
+                                src="public/img/tengteng-ori-bal.jpg"
+                                alt="Produk terkait 2"
+                                class="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-56"
+                            />
+                        </a>
+
+                        <a
+                            href="/produk/brondong-jagung-manis"
+                            data-blade-href="{{ route('produk.detail', $p->slug) }}"
+                            class="related-link group overflow-hidden rounded-[22px] bg-brand-cream shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-card"
+                        >
+                            <img
+                                src="public/img/brondong-jagung-manis.jpg"
+                                alt="Produk terkait 3"
+                                class="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-56"
+                            />
+                        </a>
+
+                        <a
+                            href="/produk/paket-favorit-karomah"
+                            data-blade-href="{{ route('produk.detail', $p->slug) }}"
+                            class="related-link group overflow-hidden rounded-[22px] bg-brand-cream shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-card"
+                        >
+                            <img
+                                src="public/img/hero-product.png"
+                                alt="Produk terkait 4"
+                                class="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-56"
+                            />
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-brand-dark py-10 text-white">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="grid gap-6 text-center md:grid-cols-3 md:text-left">
+                    <div
+                        class="space-y-3 pb-6 md:pb-0 md:pr-8 md:[border-right:1px_solid_rgba(255,255,255,0.24)]"
+                    >
+                        <p class="text-lg font-semibold">Teng-teng Karomah</p>
+                        <p class="text-sm leading-7 text-white/70">
+                            Camilan tradisional dengan rasa yang konsisten dan
+                            kualitas bahan yang terjaga.
+                        </p>
+                    </div>
+
+                    <div
+                        class="space-y-3 pb-6 md:px-8 md:pb-0 md:[border-right:1px_solid_rgba(255,255,255,0.24)]"
+                    >
+                        <p class="text-lg font-semibold">Malausma</p>
+                        <p class="text-sm leading-7 text-white/70">
+                            Majalengka, Jawa Barat
+                        </p>
+                    </div>
+
+                    <div class="space-y-3 md:pl-8">
+                        <p class="text-lg font-semibold">@TSR.karomah</p>
+                        <p class="text-sm leading-7 text-white/70">
+                            Siap melayani pemesanan untuk konsumsi pribadi dan
+                            oleh-oleh.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            // State cart global.
+            let cart = [];
+            const cartStorageKey = "teng-teng-karomah-cart";
+
+            // Sample data agar file tetap nyaman dibuka langsung di browser sebelum dipasang ke Blade.
+            const fallbackProduct = {
+                id: 1,
+                nama: "Teng-Teng Kacang Original PCS",
+                harga: 35000,
+                deskripsi:
+                    "Camilan khas Teng-Teng Karomah dengan rasa autentik, bahan pilihan, dan kualitas yang cocok untuk camilan harian maupun oleh-oleh.",
+            };
+
+            function readBladeValue(rawValue, fallbackValue) {
+                if (!rawValue) return fallbackValue;
+                return rawValue.includes("{{") ? fallbackValue : rawValue;
+            }
+
+            function formatRupiah(value) {
+                return new Intl.NumberFormat("id-ID", {
+                    style: "currency",
+                    currency: "IDR",
+                    minimumFractionDigits: 0,
+                }).format(Number(value) || 0);
+            }
+
+            function hydrateCart() {
+                try {
+                    const storedCart = JSON.parse(
+                        localStorage.getItem(cartStorageKey) || "[]",
+                    );
+                    cart = Array.isArray(storedCart) ? storedCart : [];
+                } catch (error) {
+                    cart = [];
+                }
+                updateCartBadge();
+            }
+
+            function persistCart() {
+                localStorage.setItem(cartStorageKey, JSON.stringify(cart));
+                updateCartBadge();
+            }
+
+            function getCartTotal() {
+                return cart.reduce(
+                    (total, item) => total + Number(item.qty || 0),
+                    0,
+                );
+            }
+
+            function updateCartBadge() {
+                const badge = document.getElementById("cartBadge");
+                const total = getCartTotal();
+
+                if (!badge) return;
+
+                if (total > 0) {
+                    badge.textContent = total;
+                    badge.classList.remove("hidden");
+                } else {
+                    badge.textContent = "";
+                    badge.classList.add("hidden");
+                }
+            }
+
+            // Fungsi utama add to cart.
+            function addToCart() {
+                const detailElement = document.getElementById("productDetail");
+                const quantityInput = document.getElementById("quantityInput");
+                const cartMessage = document.getElementById("cartMessage");
+
+                const product = {
+                    id: readBladeValue(
+                        detailElement.dataset.productId,
+                        fallbackProduct.id,
+                    ),
+                    nama: readBladeValue(
+                        detailElement.dataset.productName,
+                        fallbackProduct.nama,
+                    ),
+                    harga: Number(
+                        readBladeValue(
+                            detailElement.dataset.productPrice,
+                            fallbackProduct.harga,
+                        ),
+                    ),
+                    qty: Math.max(1, Number(quantityInput.value) || 1),
+                };
+
+                const existingProduct = cart.find(
+                    (item) => String(item.id) === String(product.id),
+                );
+
+                if (existingProduct) {
+                    existingProduct.qty += product.qty;
+                } else {
+                    cart.push(product);
+                }
+
+                persistCart();
+
+                if (cartMessage) {
+                    cartMessage.textContent = `${product.nama} ditambahkan ke keranjang sebanyak ${product.qty} item.`;
+                    cartMessage.classList.remove("hidden");
+                }
+            }
+
+            function setQuantity(value) {
+                const quantityInput = document.getElementById("quantityInput");
+                const safeValue = Math.max(1, Number(value) || 1);
+                quantityInput.value = safeValue;
+                return safeValue;
+            }
+
+            function setupQuantitySelector() {
+                const quantityInput = document.getElementById("quantityInput");
+                const decreaseButton = document.getElementById("decreaseQty");
+                const increaseButton = document.getElementById("increaseQty");
+
+                decreaseButton.addEventListener("click", () => {
+                    setQuantity(Number(quantityInput.value) - 1);
+                });
+
+                increaseButton.addEventListener("click", () => {
+                    setQuantity(Number(quantityInput.value) + 1);
+                });
+
+                quantityInput.addEventListener("input", () => {
+                    setQuantity(quantityInput.value);
+                });
+
+                quantityInput.addEventListener("blur", () => {
+                    setQuantity(quantityInput.value);
+                });
+            }
+
+            function setupGallery() {
+                const mainImage = document.getElementById("mainImage");
+                const thumbnails =
+                    document.querySelectorAll(".thumbnail-button");
+
+                thumbnails.forEach((thumbnail) => {
+                    thumbnail.addEventListener("click", () => {
+                        const nextImage = thumbnail.dataset.thumbnail;
+                        mainImage.src = nextImage;
+
+                        thumbnails.forEach((item) => {
+                            item.classList.remove("border-brand-dark");
+                            item.classList.add("border-transparent");
+                        });
+
+                        thumbnail.classList.remove("border-transparent");
+                        thumbnail.classList.add("border-brand-dark");
+                    });
+                });
+            }
+
+            function applyProductBindings() {
+                const detailElement = document.getElementById("productDetail");
+                const productName = document.getElementById("productName");
+                const productPrice = document.getElementById("productPrice");
+                const productDescription =
+                    document.getElementById("productDescription");
+
+                const resolvedName = readBladeValue(
+                    detailElement.dataset.productName,
+                    fallbackProduct.nama,
+                );
+                const resolvedPrice = readBladeValue(
+                    detailElement.dataset.productPrice,
+                    fallbackProduct.harga,
+                );
+                const resolvedDescription = readBladeValue(
+                    detailElement.dataset.productDescription,
+                    fallbackProduct.deskripsi,
+                );
+
+                productName.textContent = resolvedName;
+                productPrice.textContent = formatRupiah(resolvedPrice);
+                productDescription.textContent = resolvedDescription;
+            }
+
+            document.addEventListener("DOMContentLoaded", () => {
+                hydrateCart();
+                applyProductBindings();
+                setupGallery();
+                setupQuantitySelector();
+
+                document
+                    .getElementById("addToCartButton")
+                    .addEventListener("click", addToCart);
+
+                if (window.lucide) {
+                    lucide.createIcons();
+                }
+            });
+        </script>
+    </body>
+</html>

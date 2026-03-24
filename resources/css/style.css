@@ -1,0 +1,103 @@
+/* public/css/style.css */
+
+/* 1. Variabel Warna dari Figma */
+:root {
+  --kuning-jagung: #FFBE30;
+  --cokelat-tua: #5D4037;
+  --cokelat-muda: #8D6E63;
+  --bg-krem: #FFFDE7;
+}
+
+
+body {
+  background-color: var(--bg-krem);
+  font-family: 'Poppins', sans-serif;
+  color: var(--cokelat-tua);
+}
+
+.bg-primary-custom {
+  background-color: #FFBE30;
+}
+
+/* Cokelat Tua */
+.btn-tengteng {
+  background-color: var(--kuning-jagung);
+  color: #3E2723;
+  font-weight: 600;
+  border-radius: 50px;
+  border: none;
+  padding: 10px 25px;
+  transition: 0.3s;
+}
+
+.btn-tengteng:hover {
+  background-color: #e49000;
+  transform: translateY(-2px);
+}
+
+/*Card Produk (Frame 1 & 2) */
+.card-produk {
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* public/css/style.css */
+
+.header-block {
+  width: 100%;
+  height: 150px;
+  /* Sesuai ukuran Figma kamu */
+  background-color: #1A2421;
+  /* Warna Hijau Gelap Figma */
+  display: flex;
+  align-items: center;
+  /* Vertikal Center (Auto Layout Align) */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.container-custom {
+  width: 1440px;
+  /* Lebar Frame Figma */
+  max-width: 95%;
+  /* Biar gak pecah di layar kecil */
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  /* Space Between di Auto Layout */
+  align-items: center;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 40px;
+  /* Gap antar menu di Auto Layout Figma */
+  margin: 0;
+  padding: 0;
+}
+
+.nav-menu a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  /* Gap bagian kanan */
+}
+
+/* Styling Search Box mirip Figma */
+.search-box select {
+  background: transparent;
+  border: 1px solid white;
+  color: white;
+  padding: 5px 15px;
+  border-radius: 5px;
+}

@@ -56,7 +56,7 @@ $productShowcase = [
 
 @section('content')
 {{-- Hero / Intro Section --}}
-<section class="bg-[#FFFDE7] py-12 sm:py-14 lg:py-18">
+<section class="bg-[#FFFDE7] py-12 sm:py-14 lg:py-[4.5rem]">
     <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:px-8 lg:gap-12">
         <div class="flex items-center justify-center">
             <div class="relative">
@@ -111,7 +111,7 @@ $productShowcase = [
 </section>
 
 {{-- Showcase Produk Section --}}
-<section class="bg-[#FFFDE7] py-14 sm:py-16 lg:py-18">
+<section class="bg-[#FFFDE7] py-14 sm:py-16 lg:py-[4.5rem]">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div class="max-w-3xl">
@@ -281,9 +281,9 @@ $productShowcase = [
 <dialog id="galleryPreview"
     class="m-0 h-screen max-h-none w-screen max-w-none overflow-hidden border-0 bg-transparent p-0 backdrop:bg-black/95">
     <div id="galleryPreviewPanel"
-        class="relative-grid h-[100dvh] w-[100vw] place-items-center overflow-hidden px-3 py-3 sm:px-6 sm:py-6">
+        class="relative grid h-[100dvh] w-[100vw] place-items-center overflow-hidden px-3 py-3 sm:px-6 sm:py-6">
         <div id="galleryPreviewFrame"
-            class="relative flex-w-fit max-w-[calc(100vw-1.5rem)] max-h-[calc(100dvh-1.5rem)] items-center justify-center rounded-[28px] bg-[#FFFDE7] p-4 shadow-[0_28px_80px_rgba(0,0,0,0.45)] sm:max-w-[calc(100vw-3rem)] sm:p-6">
+            class="relative flex w-fit max-w-[calc(100vw-1.5rem)] max-h-[calc(100dvh-1.5rem)] items-center justify-center rounded-[28px] bg-[#FFFDE7] p-4 shadow-[0_28px_80px_rgba(0,0,0,0.45)] sm:max-w-[calc(100vw-3rem)] sm:p-6">
             <button type="button" id="galleryCloseButton"
                 class="absolute right-3 top-3 z-[100] inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-dark text-white shadow-xl transition-all duration-300 hover:scale-105 hover:bg-brand-gold hover:text-brand-dark sm:right-4 sm:top-4 sm:h-11 sm:w-11"
                 aria-label="Tutup preview galeri">

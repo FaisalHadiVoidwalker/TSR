@@ -1,31 +1,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
-@import 'tailwindcss';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
-@source '../**/*.jsx';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme {
-    --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
-    --color-brand-dark: #1a2421;
-    --color-brand-gold: #ffb703;
-    --color-brand-cream: #fff8e8;
-    --color-brand-muted: #5f6f68;
-    --color-brand-title: #d4a017;
-}
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
 
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    min-height: 100vh;
-    font-family: var(--font-sans);
-    background:
-        radial-gradient(circle at top left, rgba(255, 183, 3, 0.14), transparent 24%),
-        linear-gradient(180deg, #ffffff 0%, #fffaf0 100%);
-    color: #1f2937;
-    overflow-x: hidden;
+    body {
+        min-height: 100vh;
+        font-family: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+        background:
+            radial-gradient(circle at top left, rgba(255, 183, 3, 0.14), transparent 24%),
+            linear-gradient(180deg, #ffffff 0%, #fffaf0 100%);
+        color: #1f2937;
+        overflow-x: hidden;
+    }
 }

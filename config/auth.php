@@ -20,6 +20,10 @@ return [
         'passwords' => env('AUTH_PASSWORD_BROKER', 'users'),
     ],
 
+    'jwt_secret' => env('JWT_SECRET', env('APP_KEY')),
+
+    'jwt_ttl' => env('JWT_TTL', 3600), // 1 jam
+
     /*
     |--------------------------------------------------------------------------
     | Authentication Guards

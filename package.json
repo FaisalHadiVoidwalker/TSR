@@ -4,21 +4,29 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "dev": "vite"
+        "clean": "npm run clean:laravel && npm run clean:vite",
+        "clean:laravel": "php artisan optimize:clear",
+        "clean:vite": "node scripts/dev-tools.mjs clean-vite",
+        "dev": "npm run dev:vite",
+        "dev:full": "concurrently --kill-others-on-fail --names laravel,vite --prefix-colors blue,green \"npm run dev:laravel\" \"npm run dev:vite\"",
+        "dev:laravel": "php artisan serve --host=127.0.0.1 --port=8000",
+        "dev:vite": "vite --host 127.0.0.1 --port 5173 --strictPort",
+        "ports:free": "node scripts/dev-tools.mjs kill-ports 8000 5173",
+        "predev:full": "npm run ports:free && npm run clean"
     },
     "dependencies": {
+        "axios": "^1.15.1",
         "lucide-react": "^0.542.0",
         "react": "^19.1.1",
-        "react-dom": "^19.1.1"
+        "react-dom": "^19.1.1",
+        "react-router-dom": "^7.14.1"
     },
     "devDependencies": {
         "@popperjs/core": "^2.11.6",
         "@tailwindcss/forms": "^0.5.2",
-        "@tailwindcss/vite": "^4.0.0",
         "@vitejs/plugin-react": "^5.0.2",
         "alpinejs": "^3.4.2",
         "autoprefixer": "^10.4.2",
-        "axios": "^1.11.0",
         "bootstrap": "^5.2.3",
         "concurrently": "^9.0.1",
         "laravel-vite-plugin": "^2.0.0",

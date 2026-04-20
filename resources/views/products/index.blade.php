@@ -15,7 +15,7 @@
         </div>
     </section>
 
-    <section class="pb-18 pt-8 sm:pb-20 lg:pb-24">
+    <section class="pb-[4.5rem] pt-8 sm:pb-20 lg:pb-24">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             {{-- Filter Section --}}
             <section class="rounded-[28px] border border-brand-gold/30 bg-white p-5 shadow-sm sm:p-6">
@@ -61,7 +61,7 @@
                 @else
                     {{-- Empty State --}}
                     <div class="rounded-[28px] border border-dashed border-brand-gold/40 bg-white px-6 py-16 text-center shadow-sm">
-                        <div class="mx-auto flex h-18 w-18 items-center justify-center rounded-full bg-brand-gold/15 text-brand-gold">
+                        <div class="mx-auto flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded-full bg-brand-gold/15 text-brand-gold">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                                 <path d="M16.5 9.4 7.55 4.24"></path>
                                 <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path>

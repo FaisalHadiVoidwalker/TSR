@@ -9,6 +9,8 @@ export default {
         './resources/views/**/*.blade.php',
         './resources/js/**/*.js',
         './resources/js/**/*.jsx',
+        './src/**/*.js',
+        './src/**/*.jsx',
     ],
 
     theme: {

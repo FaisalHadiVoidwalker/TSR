@@ -1,4 +1,4 @@
-import { Menu, Search, ShoppingCart, X } from 'lucide-react';
+import { LogIn, Menu, Search, ShoppingCart, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 const navItems = [
@@ -100,6 +100,13 @@ export default function Header() {
                         </span>
                         <ShoppingCart className="h-5 w-5" />
                     </a>
+                    <a
+                        href="/login"
+                        className="inline-flex h-10 items-center justify-center gap-2 rounded-full bg-brand-gold px-5 text-sm font-semibold text-brand-dark shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#ffc535] hover:shadow-lg"
+                    >
+                        <LogIn className="h-4 w-4" />
+                        Masuk
+                    </a>
                 </div>
 
                 <button
@@ -149,6 +156,15 @@ export default function Header() {
                             </span>
                             <ShoppingCart className="h-4 w-4" />
                             Keranjang
+                        </a>
+
+                        <a
+                            href="/login"
+                            className="inline-flex h-11 items-center justify-center gap-3 rounded-full border border-brand-gold bg-white px-5 text-sm font-semibold text-brand-dark transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-gold"
+                            onClick={() => setMobileMenuOpen(false)}
+                        >
+                            <LogIn className="h-4 w-4" />
+                            Masuk ke Akun
                         </a>
                     </div>
                 </div>
